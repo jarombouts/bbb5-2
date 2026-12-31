@@ -1,0 +1,71 @@
+g++  -O3 -std=c++17 -Wall -Wextra -pedantic lower.cpp  -lgmpxx -lgmp -o lower
+python3 record_clock.py
+384 single-transition tape, word and cost checks passed
+after 1 macro transitions, budget 3 at physical step 20
+after 3 macro transitions, budget 8 at physical step 71
+after 7 macro transitions, budget 23 at physical step 370
+after 18 macro transitions, budget 176 at physical step 17374
+after 90 macro transitions, budget 161662823 at physical step 14519370483392333
+python3 checks.py
+reflection and 256 blanking checks passed
+residue and time polynomial checks passed
+./lower word.2bit
+valid word, remaining m = 2, n mod 4 = 3, n bits = 20817764
+last two rounds alone > 10^12533542, then only E0 forever
+g++  -O3 -std=c++17 -Wall -Wextra -pedantic BBB5-check.cpp  -lgmpxx -lgmp -o BBB5-check
+g++  -O3 -std=c++17 -Wall -Wextra -pedantic generate.cpp  -lgmpxx -lgmp -o generate
+g++  -O3 -std=c++17 -Wall -Wextra -pedantic certify.cpp  -lgmpxx -lgmp -o certify
+g++  -O3 -std=c++17 -Wall -Wextra -pedantic independent54.cpp  -lgmpxx -lgmp -o independent54
+g++  -O3 -std=c++17 -Wall -Wextra -pedantic exact_clock.cpp  -lgmpxx -lgmp -o exact_clock
+g++  -O3 -std=c++17 -Wall -Wextra -pedantic weighted_clock.cpp  -lgmpxx -lgmp -o weighted_clock
+g++  -O3 -std=c++17 -Wall -Wextra -pedantic direct_mod.cpp  -lgmpxx -lgmp -o direct_mod
+./BBB5-check
+last refill at step 14519370483392333, m = 161662823
+last two rounds > 10^12533542 steps, last C0 then only E0 forever
+python3 unpack.py
+./generate generated.bin
+residues 64665865, remaining budget 2
+cmp residues.bin generated.bin
+./independent54
+iterations 64665865
+r0 16169730
+r1 16164867
+r2 16166224
+r3 16165044
+charged 161662821
+remaining 2
+endpoint mod4 3
+endpoint mod1000000007 281684032
+endpoint bits 20817764
+./certify residues.bin computed.txt
+prefix 1 G(0,3) clock 20
+prefix 3 G(0,8) clock 71
+prefix 7 G(0,23) clock 370
+prefix 18 G(0,176) clock 17374
+prefix 90 G(0,161662823) clock 14519370483392333
+residue counts 16169730 16164867 16166224 16165044
+penultimate n bits 20817764, mod 4 3, mod 1000000007 281684032
+clock bits 41635527 digits 12533543, mod 1000000007 357750571
+17029446467901806675239698914906359194253626529563...51498516978526052176926034777965083076522663906922
+cmp steps.txt computed.txt
+./direct_mod residues.bin steps.txt
+mod 998244353 quadratic 781360856 decimal 781360856
+mod 1000000007 quadratic 357750571 decimal 357750571
+mod 1000000009 quadratic 731652112 decimal 731652112
+./exact_clock direct.txt
+earlier transitions 90 elapsed 14519370483392333
+n mod 1000000007 281684032 counts 16169730 16164867 16166224 16165044
+time mod 1000000007 357750571 bits 41635527
+digits 12533543 first 170294464679018066752396989149063591942536265295 last 498516978526052176926034777965083076522663906922
+cmp steps.txt direct.txt
+./weighted_clock residues.bin clock-be.bin weighted.txt
+final residue 3 final n bits 20817764 total bits 41635527 mod 1000000007 357750571 last 40 8526052176926034777965083076522663906922 cpu seconds 10.3598
+decimal digits 12533543 first 40 1702944646790180667523969891490635919425 last 40 8526052176926034777965083076522663906922
+cmp steps.txt weighted.txt
+python3 checks.py --negative
+one cost-preserving residue change rejected
+Full replication passed.
+
+real	1m4.039s
+user	1m0.011s
+sys	0m3.833s
