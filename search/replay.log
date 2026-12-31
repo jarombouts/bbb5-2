@@ -1,0 +1,16 @@
+11886 prefixes
+cutoff 64 mode 1 tail 64 nodes 27930231 eligible 193064948 strong 181222588 survivors 116627876 wall 15.78
+timed_out 0 0
+timed_out 1 0
+timed_out 2 2
+timed_out 3 31
+timed_out 4 343
+timed_out 5 4166
+timed_out 6 54857
+timed_out 7 675929
+timed_out 8 8090370
+timed_out 9 74739380
+limit 180 survivors 11052181 spin 444640 cycle 1072139 shift 104058916 wall 11.45
+limit 900 survivors 9774161 spin 50273 cycle 6908 shift 1220839 wall 14.63
+limit 1536 wall 19.61
+1RB0LD_0LC0LB_0RE0RD_1LB1LA_1RE1RA E 0 1 0 4 5 5,2 7,3 9,3 8,2
