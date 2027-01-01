@@ -42,7 +42,7 @@ make full CPPFLAGS="-I$(brew --prefix gmp)/include" LDFLAGS="-L$(brew --prefix g
 | `make check` | Tests the tape rules on small inputs, checks the first 90 rounds and verifies the lower bound using [word.2bit](word.2bit). |
 | `make full` | Runs `make check` and the C++ checker, regenerates the certificate and compares three computations of $T$ with [steps.txt](steps.txt). It also checks the step count modulo three primes and tests rejection of a modified certificate. |
 | `make clean` | Removes generated files. |
-| `python3 other/clock_check.py` | Reproduces the 14,007-digit step counts for two machines in [Ligocki's 2022 analysis](https://www.sligocki.com/2022/04/03/mother-of-giants.html). |
+| `python3 other/clock_check.py` | Reproduces the 14,007-digit step counts for two machines in [the 2022 analysis](https://www.sligocki.com/2022/04/03/mother-of-giants.html). |
 
 The [verification log](reproduction.log) records a run on Linux. All three computations of $T$ use the same algebraic identity. The modular checks sum the original quadratic costs directly.
 
@@ -58,6 +58,8 @@ Its first return to blank occurs after $T-5$ steps. Hence $\mathrm{BLB}(5,2) \ge
 
 ## Search history
 
-On 31 December 2026 an AI agent ran the [search](search/), derived the tape rules and wrote the verification programs in response to [exercise 4 in Nick Drozd's post](https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html). The calculation follows [Shawn Ligocki's method](https://www.sligocki.com/2022/04/03/mother-of-giants.html) of reducing tape sweeps to operations on two counters.
+On 31 December 2026 an AI agent ran the [search](search/), derived the tape rules and wrote the verification programs for [exercise 4 in the Beeping Busy Beaver post](https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html). The calculation uses the [two-counter method](https://www.sligocki.com/2022/04/03/mother-of-giants.html) to describe tape sweeps.
 
-[Ligocki's 2022 enumeration](https://www.sligocki.com/2022/02/17/bbb-5-2-search-results.html) may have generated the same transition table. Priority for the table and for the calculation of $T$ remains unconfirmed. Calculations for related machines are in [other/](other/).
+[The 2022 enumeration](https://www.sligocki.com/2022/02/17/bbb-5-2-search-results.html) may have generated the same transition table. Priority for the table and for the calculation of $T$ remains unconfirmed. Calculations for related machines are in [other/](other/).
+
+The [search strategy](DISCOVERY.md) was reconstructed on 1 January 2027 from the saved code, logs and list of 761 candidates. The [follow-up experiment](search/shortlist.py) used the known result to narrow that list. The original records do not show the order in which the candidates were examined.
